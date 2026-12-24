@@ -4,12 +4,12 @@ Landing page, Privacy Policy, Terms of Service and AdMob `app-ads.txt` for the A
 
 > **Status:** skeleton. The game is not released, and the legal texts are drafts that must be checked before release (see [Open TODOs](#open-todos)).
 
-- **Website:** https://nvos.com.ua/boomotive-site/
-- **Privacy Policy:** https://nvos.com.ua/boomotive-site/privacy-policy.html
-- **Terms of Service:** https://nvos.com.ua/boomotive-site/terms.html
+- **Website:** https://boomotive.nvos.com.ua/
+- **Privacy Policy:** https://boomotive.nvos.com.ua/privacy-policy.html
+- **Terms of Service:** https://boomotive.nvos.com.ua/terms.html
 - **Google Play:** not published yet
 
-The addresses work after the first deployment. The user site `mechanoid7.github.io` has the custom domain `nvos.com.ua`, so GitHub Pages serves this repository in the `/boomotive-site/` subfolder of that domain.
+The addresses work after the first deployment. The DNS record exists (`CNAME` `boomotive` ➔ `mechanoid7.github.io`), and the `CNAME` file in this repository gives GitHub Pages the domain.
 
 ---
 
@@ -17,15 +17,13 @@ The addresses work after the first deployment. The user site `mechanoid7.github.
 
 - **Website URL** *(Store presence ➔ Store settings ➔ Store listing contact details ➔ Website)*:
   ```text
-  https://nvos.com.ua/boomotive-site/
+  https://boomotive.nvos.com.ua/
   ```
 - **Privacy Policy URL** *(Policy and programs ➔ App content ➔ Privacy policy)*:
   ```text
-  https://nvos.com.ua/boomotive-site/privacy-policy.html
+  https://boomotive.nvos.com.ua/privacy-policy.html
   ```
-- **AdMob app-ads.txt:** crawlers read it only at the domain root, so the file that counts is the one of the root site, https://nvos.com.ua/app-ads.txt. It already has the same publisher line.
-
-`robots.txt` and `app-ads.txt` in this repository have no effect while the site is in a subfolder: the ones of the root site apply. They start to count after a switch to a custom domain. Submit `sitemap.xml` in Google Search Console by its full address.
+- **AdMob app-ads.txt:** https://boomotive.nvos.com.ua/app-ads.txt (AdMob finds it through the website in the store listing)
 
 The Data safety form in Play Console must say the same as the Privacy Policy.
 
@@ -43,14 +41,7 @@ git push origin main
 
 When a page changes, update its `lastmod` in `sitemap.xml`.
 
-## Switching to a Custom Domain
-
-For example, to `boomotive.nvos.com.ua`:
-
-1. Add a DNS record: `CNAME` `boomotive` ➔ `mechanoid7.github.io`.
-2. Set the domain in Settings ➔ Pages ➔ Custom domain. GitHub adds the `CNAME` file; do not add it before the DNS record exists.
-3. Replace `https://nvos.com.ua/boomotive-site/` with the new address in the HTML pages, `robots.txt`, `sitemap.xml` and this file. Links between pages and assets are relative and need no changes.
-4. Enable **Enforce HTTPS**, then update the URLs in Play Console and in the game.
+After the first deployment, enable **Enforce HTTPS** in Settings ➔ Pages.
 
 ---
 

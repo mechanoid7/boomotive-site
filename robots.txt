@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nvos.com.ua/boomotive-site/sitemap.xml
+Sitemap: https://boomotive.nvos.com.ua/sitemap.xml
