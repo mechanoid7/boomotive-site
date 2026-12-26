@@ -45,7 +45,7 @@
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-12">
       <!-- Remove this notice when every TODO on the page is resolved -->
       <div class="mb-8 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-950">
-        <strong>Draft, not in force yet.</strong> The game is not released. This text describes the planned release version; in the current development builds ads and purchases are only simulated. Highlighted TODO items must be resolved, and the text checked, before release.
+        <strong>Draft, not in force yet.</strong> The game is not released. This text describes the planned release version; Highlighted TODO items must be resolved, and the text checked, before release.
       </div>
 
       <div class="legal-content">
@@ -57,14 +57,14 @@
         <h2>Summary</h2>
         <ul>
           <li>You do not need an account, and we do not ask for your name, email address or phone number to play.</li>
-          <li>Your game progress stays on your device. We do not receive it.</li>
+          <li>Your save file stays on your device. We do not receive it.</li>
           <li>The Game shows ads through Google AdMob, which collects data such as your IP address and advertising ID.</li>
           <li>Purchases are processed by Google Play. We never see your card or bank details.</li>
-          <li>We do not use analytics or crash reporting services of our own.</li>
+          <li>If you allow it, the Game sends game statistics to Google Firebase, so that we can see which levels are too hard. Without your permission nothing is sent, and the Game works the same.</li>
         </ul>
 
         <h2>Data Stored on Your Device</h2>
-        <p>The Game saves your progress and settings, for example unlocked levels, upgrades, coins, gems, crates and which products you own. This data is kept in an encrypted file in the private storage of the Game on your device. It is not sent to us, it is not part of the Android backup, and there is no cloud save.</p>
+        <p>The Game saves your progress and settings, for example unlocked levels, upgrades, coins, gems, crates and which products you own. This data is kept in an encrypted file in the private storage of the Game on your device. The file is not sent to us, it is not part of the Android backup, and there is no cloud save.</p>
         <p>This means that uninstalling the Game or clearing its data deletes your progress, and we cannot recover it.</p>
 
         <h2>Advertising (Google AdMob)</h2>
@@ -77,19 +77,31 @@
         </ul>
         <p>Google uses this data for advertising, analytics and fraud prevention. We receive only reports with totals, such as the number of ads shown and the revenue, and cannot identify you from them.</p>
         <p>Learn more: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
-        <p><mark>TODO L4: confirm the final ad partners (AdMob only, or mediation networks too) and ad formats</mark></p>
+        <p>AdMob is the only advertising SDK in the Game. No other ad network is built into it.</p>
 
         <h2>Your Ad Choices</h2>
         <ul>
           <li><b>Consent form.</b> Where the law requires it, for example in the European Economic Area, the United Kingdom and Switzerland, the Game shows a consent form (Google User Messaging Platform) before it requests ads. Your choice is saved on your device.</li>
-          <li><b>Changing your choice.</b> You can change or withdraw your consent at any time in the Game. <mark>TODO L6: exact name and place of the privacy option in the game settings</mark></li>
+          <li><b>Changing your choice.</b> You can change or withdraw your consent at any time: open the settings on the Home screen of the Game and choose "Ad privacy choices". The button is shown where the consent form applies.</li>
           <li><b>Advertising ID.</b> You can reset or delete the advertising ID in the privacy settings of your Android device.</li>
           <li><b>Fewer ads.</b> The No-Ads purchase and the VIP pass remove interstitial ads. Rewarded ads stay available, and you decide whether to watch them.</li>
         </ul>
 
+        <h2>Game Statistics (Google Analytics for Firebase)</h2>
+        <p>On the first launch the Game asks if it may collect game statistics. The collection is off until you agree. If you agree, the Game sends to Google Analytics for Firebase:</p>
+        <ul>
+          <li>battles: the level, the mode, victory, defeat or exit, the time, the hull points left, the number of defeated monsters and the type of monster that broke the train;</li>
+          <li>your coins, gems, upgrade cards and average upgrade level at the start of a battle;</li>
+          <li>ads: that an ad was shown, watched or skipped with a ticket, and in which place of the Game;</li>
+          <li>purchases: the product and its list price in US dollars, without payment details;</li>
+          <li>data that the Firebase SDK collects by itself: a random identifier of the installation (app instance ID), the first launch, sessions and their length, the device model, the Android version, the language, the version of the Game, and the approximate location (such as country and city) that Google derives from your IP address.</li>
+        </ul>
+        <p>We use this data only to find levels that are too hard or too easy and to balance the Game. It does not contain your name or email address. In the Game, Firebase statistics do not use the advertising ID and are not used for personalized ads. Google processes the data for us as a data processor.</p>
+        <p><b>Changing your choice.</b> Turn "Game statistics" on or off in the settings of the Game at any time. When you turn it off, the Game stops sending statistics and deletes the identifier of the installation from the device.</p>
+
         <h2>Purchases (Google Play)</h2>
         <p>In-app purchases are made through Google Play Billing. Google processes your payment under its own privacy policy. We do not receive your payment card or bank details. We receive the information needed to deliver, restore and support a purchase, such as the product, the order number, the purchase token and the purchase status.</p>
-        <p><mark>TODO L5: state how purchases are verified (on the device, on our server or by a third-party service) and what is stored</mark></p>
+        <p>The Game checks the digital signature of Google on your device; purchases are not sent to a server of ours. In the save file it keeps which products are active and a one-way code (hash) made from the purchase token, so that a purchase is delivered only once.</p>
 
         <h2>When You Contact Us</h2>
         <p>If you write to us, we receive your email address and everything you include in the message. We use it only to answer you and to resolve the issue. Our mailbox is hosted by Google (Gmail).</p>
@@ -99,7 +111,7 @@
 
         <h2>Device Permissions</h2>
         <ul>
-          <li><b>Internet</b> and <b>network state</b>: used to load ads and process purchases.</li>
+          <li><b>Internet</b> and <b>network state</b>: used to load ads, process purchases and send game statistics if you allow them.</li>
           <li><b>Vibration</b>: used for haptic feedback.</li>
           <li><b>Advertising ID</b>: used by the Google Mobile Ads SDK as described above.</li>
         </ul>
@@ -108,34 +120,35 @@
         <h2>Legal Bases</h2>
         <p>Where the GDPR or a similar law applies, we rely on:</p>
         <ul>
-          <li><b>your consent</b> for ads that store or read information on your device and for personalized ads;</li>
+          <li><b>your consent</b> for game statistics, for ads that store or read information on your device and for personalized ads;</li>
           <li><b>performance of a contract</b> to deliver and restore your purchases;</li>
           <li><b>our legitimate interests</b> in answering support requests, preventing fraud and keeping the website secure;</li>
           <li><b>legal obligations</b>, such as tax and accounting rules for sales.</li>
         </ul>
 
         <h2>Sharing and International Transfers</h2>
-        <p>We do not sell your data for money. Data is shared with Google (ads, payments, email) and GitHub (website hosting) as described above, and with public authorities when the law requires it. Some privacy laws treat personalized advertising as "sharing" or "selling" personal information; you can limit it with the choices listed above.</p>
+        <p>We do not sell your data for money. Data is shared with Google (ads, game statistics, payments, email) and GitHub (website hosting) as described above, and with public authorities when the law requires it. Some privacy laws treat personalized advertising as "sharing" or "selling" personal information; you can limit it with the choices listed above.</p>
         <p>These companies may process data outside your country, including in the United States. They describe the safeguards they use, such as standard contractual clauses, in their privacy policies.</p>
 
         <h2>How Long Data Is Kept</h2>
         <ul>
           <li>Game progress: on your device, until you clear the data of the Game or uninstall it.</li>
-          <li>Data collected by Google: as described in the Google Privacy Policy.</li>
+          <li>Game statistics: <mark>TODO L12: the retention period set in Google Analytics (2 months by default)</mark>. Reports with totals are kept longer.</li>
+          <li>Other data collected by Google: as described in the Google Privacy Policy.</li>
           <li>Purchase records: as long as tax and accounting law requires.</li>
           <li>Support emails: <mark>TODO L7: retention period</mark></li>
         </ul>
 
         <h2>Your Rights</h2>
         <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal data, to restrict or object to its processing, to withdraw consent, and to opt out of the sale or sharing of personal information. We will not treat you differently for using these rights.</p>
-        <p>To use them, write to <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>. Because the Game has no accounts and progress is not sent to us, we usually hold data about you only if you made a purchase or wrote to us. For data held by Google, use the tools in your Google account. You can also complain to the data protection authority of your country.</p>
+        <p>To use them, write to <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>. Because the Game has no accounts and the save file is not sent to us, we usually hold data about you only if you made a purchase, wrote to us or allowed game statistics. The statistics are linked only to a random identifier, so we usually cannot find the records of a particular person. For data held by Google, use the tools in your Google account. You can also complain to the data protection authority of your country.</p>
 
         <h2>Children</h2>
-        <p><mark>TODO L3: target age group is not decided. Write this section, and set the ad settings for children, after the decision</mark></p>
+        <p><mark>TODO L3: target age group is not decided. Write this section, and set the ad settings and the question about game statistics for children, after the decision</mark></p>
         <p>If you believe that a child has sent us personal data, write to us and we will delete it.</p>
 
         <h2>Security</h2>
-        <p>The save file is encrypted on your device, and the Google Mobile Ads SDK encrypts data in transit. No method of storage or transfer is completely secure, so we cannot guarantee absolute security.</p>
+        <p>The save file is encrypted on your device, and the Google Mobile Ads and Firebase SDKs encrypt data in transit. No method of storage or transfer is completely secure, so we cannot guarantee absolute security.</p>
 
         <h2>Changes to This Policy</h2>
         <p>We will update this page when the Game or the law changes, and will change the effective date above. If a change is significant, we will also tell you in the Game. Previous versions are available on request.</p>

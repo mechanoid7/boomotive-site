@@ -45,7 +45,7 @@
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-12">
       <!-- Remove this notice when every TODO on the page is resolved -->
       <div class="mb-8 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-950">
-        <strong>Draft, not in force yet.</strong> The game is not released. This text describes the planned release version; in the current development builds ads and purchases are only simulated. Highlighted TODO items must be resolved, and the text checked, before release.
+        <strong>Draft, not in force yet.</strong> The game is not released. This text describes the planned release version; Highlighted TODO items must be resolved, and the text checked, before release.
       </div>
 
       <div class="legal-content">
@@ -82,24 +82,35 @@
         <p>The Game is free to play and offers optional purchases through Google Play. The price is shown before you pay. The products are:</p>
         <ul>
           <li><b>No-Ads Forever</b>: removes interstitial ads and adds a one-time amount of coins.</li>
-          <li><b>VIP Commander Pass</b>: a one-time purchase, not a subscription, so it does not renew or expire. It gives 50% more coins for completed levels, removes interstitial ads, adds a one-time amount of coins and gems, and lets you claim 10 gems each day. The gems of a day on which you do not claim them are not added later.</li>
-          <li><b>Starter Engineer Bundle</b>: coins, gems, boosters and one Tactical Crate. Can be bought once.</li>
+          <li><b>VIP Commander Pass</b>: lasts 30 days from the purchase. It is a one-time purchase, not a subscription, so it does not renew; you can buy it again when it ends. While it lasts, it gives 25% more coins for completed levels, removes interstitial ads, and lets you claim 15 gems and one Supply Crate each day. The rewards of a day on which you do not claim them are not added later.</li>
+          <li><b>Season Pass</b>: for the current season of 4 weeks. It is a one-time purchase, not a subscription, so it does not renew, and it ends with the season; the Game shows how much time is left. It adds a second reward to every tier of the season: gems, coins, Skip-It Tickets and boosters, all shown before you buy. You open tiers by winning levels and completing daily quests; the pass also gives the rewards of tiers that you opened before buying it. Rewards that you opened but did not collect are added when you play in a later season. Tiers that you did not open are not paid.</li>
+          <li><b>Starter Engineer Bundle</b>: coins, gems, boosters and one Mega Crate. Can be bought once, during a limited time that the Shop shows.</li>
+          <li><b>Biome Bundle</b>: upgrade cards for one train module, gems, coins and one Mega Crate. The Shop shows the module and the amounts. It is offered for a limited time when you reach a new biome.</li>
           <li><b>Piggy Bank</b>: unlocks the coins that you have collected in it by completing levels.</li>
-          <li><b>Skip-It Tickets</b>: each ticket gives the reward of a rewarded ad without watching the ad.</li>
+          <li><b>Skip-It Tickets</b>: each ticket gives the reward of a rewarded ad without watching the ad. The Game asks you before it uses a ticket.</li>
           <li><b>Gem packs</b>: a fixed number of gems.</li>
         </ul>
-        <p>No-Ads Forever and the VIP pass can be restored with the same Google account. Products that are used up, such as gems, coins, tickets, boosters and crates, cannot be restored.</p>
-        <p><mark>TODO L11: confirm the final product list, contents and restore rules after Google Play Billing is integrated</mark></p>
+        <p>No-Ads Forever, and the VIP pass and the Season Pass until their time is over, can be restored with the same Google account. The progress of the season and products that are used up, such as gems, coins, tickets, boosters, cards and crates, cannot be restored.</p>
+        <p><mark>TODO L11: check the product list, contents and restore rules against the release version</mark></p>
 
         <h2>Supply Crates and Random Items</h2>
         <p>Crates contain random items. When you open a crate, you get coins, in an amount that depends on the type of the crate and your progress, and a random number of upgrade cards for random turrets and train modules. Cards for items with a lower level are more likely, and items at the maximum level are excluded.</p>
-        <p>You can get crates by playing, for example for bosses and level stars, and by watching rewarded ads, up to a daily limit. Crates are not sold directly for coins or gems. Two purchases can lead to a crate:</p>
+        <p>What a crate contains, where L is your highest unlocked level:</p>
         <ul>
-          <li>the Starter Engineer Bundle contains one Tactical Crate;</li>
+          <li>Supply Crate: 40 + L coins; about 3 cards on average at level 20, 4 to 5 at level 100;</li>
+          <li>Tactical Crate: 60 + 2 &times; L coins; about 5 cards on average at level 20, 6 to 7 at level 100;</li>
+          <li>Mega Crate: 150 + 5 &times; L coins; about 9 cards on average at level 20, 13 at level 100.</li>
+        </ul>
+        <p>Every crate contains at least one card. The chance that a card is for a certain item is proportional to 1 / (level of the item)&sup2;. Items at the same level have the same chance; an item that is not open yet gets no cards. The Shop of the Game shows the exact amounts and your current chance for every item next to the crates on sale.</p>
+        <p>You can get crates by playing, for example for bosses and level stars, from the daily rewards, from the free rewards of a season and by watching rewarded ads, up to a daily limit. Purchases that can lead to a crate:</p>
+        <ul>
+          <li>Tactical and Mega Crates are sold in the Shop for gems, and gems can be bought with real money;</li>
+          <li>the Starter Engineer Bundle and every Biome Bundle contain one Mega Crate;</li>
+          <li>the VIP Commander Pass gives one Supply Crate each day while it lasts;</li>
           <li>a Skip-It Ticket can be used instead of the rewarded ad that gives a Supply Crate, within the same daily limit.</li>
         </ul>
         <p>You never need to buy anything to get crates. Items from crates cannot be exchanged for real money.</p>
-        <p><mark>TODO L8: publish the odds for each crate type here and in the Game before the purchase, as Google Play requires</mark></p>
+        <p><mark>TODO L8: check the crate contents above against the release version</mark></p>
         <p><mark>TODO L9: check the countries that restrict paid random items, and decide what is offered there</mark></p>
 
         <h2>Refunds</h2>

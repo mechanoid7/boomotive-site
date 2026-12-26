@@ -63,16 +63,14 @@ Every item is highlighted on the page. The whole text also needs a check by a pe
 | L1 | Effective date | both pages |
 | L2 | Postal address and registration details of the operator | both pages |
 | L3 | Target age group: minimum age, the "Children" section, AdMob settings for children | both pages |
-| L4 | Final ad partners (AdMob only, or mediation too) and ad formats | privacy |
-| L5 | How purchases are verified and what is stored | privacy |
-| L6 | Name and place of the privacy option in the game settings (changing ad consent) | privacy |
 | L7 | Retention period of support emails | privacy |
-| L8 | Odds of each crate type, here and in the game before the purchase ([Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)) | terms |
+| L12 | Retention period of game statistics: the value set in Google Analytics (Admin ➔ Data retention) | privacy |
+| L8 | Odds of each crate type: shown in the game shop and described in the terms; check the numbers against the release version ([Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)) | terms |
 | L9 | Countries that restrict paid random items | terms |
 | L10 | Governing law and competent courts | terms |
 | L11 | Final product list, contents and restore rules | terms |
 
-Update the legal pages when the game starts to collect, show or sell something new: analytics, crash reports, cloud save, accounts, other ad networks, new permissions, products or crate rules.
+Update the legal pages when the game starts to collect, show or sell something new: other analytics events, crash reports, cloud save, accounts, other ad networks, new permissions, products or crate rules.
 
 ---
 
