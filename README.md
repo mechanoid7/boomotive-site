@@ -56,19 +56,18 @@ After the first deployment, enable **Enforce HTTPS** in Settings ➔ Pages.
 
 ### Legal (blocks release)
 
-Every item is highlighted on the page. The whole text also needs a check by a person with legal knowledge. After that, remove the draft notice from both pages.
+Every item is highlighted on the page; L7, L9 and L10 have a proposed text there that the owner has to confirm. The whole text also needs a check by a person with legal knowledge. After that, remove the draft notice from both pages.
 
 | ID | What | Where |
 |---|---|---|
 | L1 | Effective date | both pages |
 | L2 | Postal address and registration details of the operator | both pages |
-| L3 | Target age group: minimum age, the "Children" section, AdMob settings for children | both pages |
 | L7 | Retention period of support emails | privacy |
 | L12 | Retention period of game statistics: the value set in Google Analytics (Admin ➔ Data retention) | privacy |
-| L8 | Odds of each crate type: shown in the game shop and described in the terms; check the numbers against the release version ([Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)) | terms |
 | L9 | Countries that restrict paid random items | terms |
 | L10 | Governing law and competent courts | terms |
-| L11 | Final product list, contents and restore rules | terms |
+
+The crate contents (L8) and the product list (L11) were checked against version 0.16.3 of the Game on 2026-12-27. Check them again when a product or a crate rule changes ([Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)).
 
 Update the legal pages when the game starts to collect, show or sell something new: other analytics events, crash reports, cloud save, accounts, other ad networks, new permissions, products or crate rules.
 

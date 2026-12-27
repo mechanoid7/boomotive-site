@@ -57,15 +57,16 @@
         <h2>Summary</h2>
         <ul>
           <li>You do not need an account, and we do not ask for your name, email address or phone number to play.</li>
-          <li>Your save file stays on your device. We do not receive it.</li>
+          <li>We do not receive your save file. It stays on your device and, if Android backup is on, in your own Google account.</li>
           <li>The Game shows ads through Google AdMob, which collects data such as your IP address and advertising ID.</li>
-          <li>Purchases are processed by Google Play. We never see your card or bank details.</li>
+          <li>Purchases are paid through Google Play and checked by RevenueCat. We never see your card or bank details.</li>
           <li>If you allow it, the Game sends game statistics to Google Firebase, so that we can see which levels are too hard. Without your permission nothing is sent, and the Game works the same.</li>
         </ul>
 
         <h2>Data Stored on Your Device</h2>
-        <p>The Game saves your progress and settings, for example unlocked levels, upgrades, coins, gems, crates and which products you own. This data is kept in an encrypted file in the private storage of the Game on your device. The file is not sent to us, it is not part of the Android backup, and there is no cloud save.</p>
-        <p>This means that uninstalling the Game or clearing its data deletes your progress, and we cannot recover it.</p>
+        <p>The Game saves your progress and settings, for example unlocked levels, upgrades, coins, gems, crates and which products you own. This data is kept in an encrypted file in the private storage of the Game on your device. The file is not sent to us, and the Game has no cloud save of its own.</p>
+        <p><b>Android backup.</b> If backup is on in the settings of your device, Android keeps a copy of the save file and of the random RevenueCat identifier (see "Purchases") in your Google account and brings them back when you install the Game again or move to a new device. Google stores this copy for you; we have no access to it. You can turn the backup off or delete it in the Google settings of your device.</p>
+        <p>Without a backup, uninstalling the Game or clearing its data deletes your progress, and we cannot recover it.</p>
 
         <h2>Advertising (Google AdMob)</h2>
         <p>The Game shows two kinds of ads: rewarded ads, which you choose to watch for an in-game reward, and interstitial ads, which appear between levels. They are delivered by Google AdMob. The Google Mobile Ads SDK built into the Game automatically collects and shares with Google:</p>
@@ -92,6 +93,7 @@
         <ul>
           <li>battles: the level, the mode, victory, defeat or exit, the time, the hull points left, the number of defeated monsters and the type of monster that broke the train;</li>
           <li>your coins, gems, upgrade cards and average upgrade level at the start of a battle;</li>
+          <li>progress: the finished steps of the tutorial, the types of the crates you open, and the turrets and modules you upgrade, with their new level;</li>
           <li>ads: that an ad was shown, watched or skipped with a ticket, and in which place of the Game;</li>
           <li>purchases: the product and its list price in US dollars, without payment details;</li>
           <li>data that the Firebase SDK collects by itself: a random identifier of the installation (app instance ID), the first launch, sessions and their length, the device model, the Android version, the language, the version of the Game, and the approximate location (such as country and city) that Google derives from your IP address.</li>
@@ -99,9 +101,10 @@
         <p>We use this data only to find levels that are too hard or too easy and to balance the Game. It does not contain your name or email address. In the Game, Firebase statistics do not use the advertising ID and are not used for personalized ads. Google processes the data for us as a data processor.</p>
         <p><b>Changing your choice.</b> Turn "Game statistics" on or off in the settings of the Game at any time. When you turn it off, the Game stops sending statistics and deletes the identifier of the installation from the device.</p>
 
-        <h2>Purchases (Google Play)</h2>
+        <h2>Purchases (Google Play and RevenueCat)</h2>
         <p>In-app purchases are made through Google Play Billing. Google processes your payment under its own privacy policy. We do not receive your payment card or bank details. We receive the information needed to deliver, restore and support a purchase, such as the product, the order number, the purchase token and the purchase status.</p>
-        <p>The Game checks the digital signature of Google on your device; purchases are not sent to a server of ours. In the save file it keeps which products are active and a one-way code (hash) made from the purchase token, so that a purchase is delivered only once.</p>
+        <p>RevenueCat, Inc. checks purchases for us and remembers what you bought. The Game contacts it at every start with the internet, also when you have not bought anything. It receives the purchase history and the purchase token of Google Play, a random identifier of this installation of the Game, the type of your device, its system, the time when you last used the Game and your IP address. RevenueCat works on our behalf and stores the data in the United States. We do not send it your name or your advertising ID. See the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy of RevenueCat</a>.</p>
+        <p>In the save file the Game keeps which products are active and the numbers of the purchases, so that a purchase is delivered only once.</p>
 
         <h2>When You Contact Us</h2>
         <p>If you write to us, we receive your email address and everything you include in the message. We use it only to answer you and to resolve the issue. Our mailbox is hosted by Google (Gmail).</p>
@@ -127,16 +130,16 @@
         </ul>
 
         <h2>Sharing and International Transfers</h2>
-        <p>We do not sell your data for money. Data is shared with Google (ads, game statistics, payments, email) and GitHub (website hosting) as described above, and with public authorities when the law requires it. Some privacy laws treat personalized advertising as "sharing" or "selling" personal information; you can limit it with the choices listed above.</p>
+        <p>We do not sell your data for money. Data is shared with Google (ads, game statistics, payments, email), RevenueCat (purchases) and GitHub (website hosting) as described above, and with public authorities when the law requires it. Some privacy laws treat personalized advertising as "sharing" or "selling" personal information; you can limit it with the choices listed above.</p>
         <p>These companies may process data outside your country, including in the United States. They describe the safeguards they use, such as standard contractual clauses, in their privacy policies.</p>
 
         <h2>How Long Data Is Kept</h2>
         <ul>
-          <li>Game progress: on your device, until you clear the data of the Game or uninstall it.</li>
+          <li>Game progress: on your device, until you clear the data of the Game or uninstall it. A copy in the Android backup is kept by Google under its own rules, until you delete it.</li>
           <li>Game statistics: <mark>TODO L12: the retention period set in Google Analytics (2 months by default)</mark>. Reports with totals are kept longer.</li>
           <li>Other data collected by Google: as described in the Google Privacy Policy.</li>
-          <li>Purchase records: as long as tax and accounting law requires.</li>
-          <li>Support emails: <mark>TODO L7: retention period</mark></li>
+          <li>Purchases: Google Play and RevenueCat keep them so that you can restore what you bought. Records of sales are kept as long as tax and accounting law requires.</li>
+          <li>Support emails: <mark>TODO L7, proposal to confirm: up to 12 months after the last message, longer only when a claim or the law requires it.</mark></li>
         </ul>
 
         <h2>Your Rights</h2>
@@ -144,7 +147,8 @@
         <p>To use them, write to <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>. Because the Game has no accounts and the save file is not sent to us, we usually hold data about you only if you made a purchase, wrote to us or allowed game statistics. The statistics are linked only to a random identifier, so we usually cannot find the records of a particular person. For data held by Google, use the tools in your Google account. You can also complain to the data protection authority of your country.</p>
 
         <h2>Children</h2>
-        <p><mark>TODO L3: target age group is not decided. Write this section, and set the ad settings and the question about game statistics for children, after the decision</mark></p>
+        <p>The Game is not directed to children under 16, or under another age that the law of your country sets for consent to the use of personal data. We do not knowingly collect personal data from them. The Game does not ask for your age.</p>
+        <p>If you are under that age, play only with the permission of a parent or guardian, and let them answer the questions about ads and game statistics for you. They can change the answers later in the settings of the Game.</p>
         <p>If you believe that a child has sent us personal data, write to us and we will delete it.</p>
 
         <h2>Security</h2>
