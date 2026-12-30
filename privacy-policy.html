@@ -22,7 +22,6 @@
     .legal-content li { margin-bottom: 0.5rem; line-height: 1.65; }
     .legal-content a { color: #b45309; text-decoration: underline; text-underline-offset: 2px; }
     .legal-content a:hover { color: #92400e; }
-    .legal-content mark { background: #fde047; color: #422006; padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-weight: 600; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
@@ -43,16 +42,11 @@
   <!-- Main Content -->
   <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-12">
-      <!-- Remove this notice when every TODO on the page is resolved -->
-      <div class="mb-8 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-950">
-        <strong>Draft, not in force yet.</strong> The game is not released. This text describes the planned release version; Highlighted TODO items must be resolved, and the text checked, before release.
-      </div>
-
       <div class="legal-content">
         <h1>Privacy Policy</h1>
-        <p>Effective date: <mark>TODO L1: effective date</mark></p>
-        <p>This policy explains what data is processed when you play the mobile game <b>Boomotive: Slide &amp; Defend</b> (the "Game", Android package <code>com.nvos.boomotive</code>) or visit this website. The Game is operated by FOP Nikita Vostrykov ("we", "us"), who is the data controller for the processing described here.</p>
-        <p>Contact: <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>. <mark>TODO L2: postal address and registration details of the operator</mark></p>
+        <p>Effective date and last update: 2026-12-30</p>
+        <p>This policy explains what data is processed when you play the mobile game <b>Boomotive: Slide &amp; Defend</b> (the "Game", Android package <code>com.nvos.boomotive</code>) or visit this website. The Game is published on Google Play under the developer name NVOS by FOP Nikita Vostrykov, a sole proprietor registered in Ukraine ("we", "us"), who is the data controller for the processing described here.</p>
+        <p>You can contact us at <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>.</p>
 
         <h2>Summary</h2>
         <ul>
@@ -60,7 +54,7 @@
           <li>We do not receive your save file. It stays on your device and, if Android backup is on, in your own Google account.</li>
           <li>The Game shows ads through Google AdMob, which collects data such as your IP address and advertising ID.</li>
           <li>Purchases are paid through Google Play and checked by RevenueCat. We never see your card or bank details.</li>
-          <li>If you allow it, the Game sends game statistics to Google Firebase, so that we can see which levels are too hard. Without your permission nothing is sent, and the Game works the same.</li>
+          <li>If you allow it, the Game sends game statistics and crash reports to Google Firebase, so that we can see which levels are too hard and why the Game closed. Without your permission nothing is sent, and the Game works the same.</li>
         </ul>
 
         <h2>Data Stored on Your Device</h2>
@@ -89,7 +83,7 @@
         </ul>
 
         <h2>Game Statistics (Google Analytics for Firebase)</h2>
-        <p>On the first launch the Game asks if it may collect game statistics. The collection is off until you agree. If you agree, the Game sends to Google Analytics for Firebase:</p>
+        <p>On the first launch the Game asks if it may collect game statistics and crash reports. The collection is off until you agree. If you agree, the Game sends to Google Analytics for Firebase:</p>
         <ul>
           <li>battles: the level, the mode, victory, defeat or exit, the time, the hull points left, the number of defeated monsters and the type of monster that broke the train;</li>
           <li>your coins, gems, upgrade cards and average upgrade level at the start of a battle;</li>
@@ -99,7 +93,20 @@
           <li>data that the Firebase SDK collects by itself: a random identifier of the installation (app instance ID), the first launch, sessions and their length, the device model, the Android version, the language, the version of the Game, and the approximate location (such as country and city) that Google derives from your IP address.</li>
         </ul>
         <p>We use this data only to find levels that are too hard or too easy and to balance the Game. It does not contain your name or email address. In the Game, Firebase statistics do not use the advertising ID and are not used for personalized ads. Google processes the data for us as a data processor.</p>
-        <p><b>Changing your choice.</b> Turn "Game statistics" on or off in the settings of the Game at any time. When you turn it off, the Game stops sending statistics and deletes the identifier of the installation from the device.</p>
+
+        <h2>Crash Reports (Firebase Crashlytics)</h2>
+        <p>If you agree to the same question, the Game sends a report to Firebase Crashlytics when it crashes or stops responding. A report contains:</p>
+        <ul>
+          <li>random identifiers: a Crashlytics installation identifier and a Firebase installation identifier;</li>
+          <li>the time, the device model, the Android version and the version of the Game;</li>
+          <li>the state of the device, such as free memory and storage, screen orientation, and whether the device is rooted;</li>
+          <li>the technical description of the crash: the place in the code where it happened and, for crashes of the game engine, a small snapshot of the memory of the Game;</li>
+          <li>the game statistics events listed above that came shortly before the crash.</li>
+        </ul>
+        <p>Crashlytics also counts the sessions of the Game, so that we can see what share of them ends with a crash. We use this data only to find and fix errors. We do not add your name, email address, save file or advertising ID to the reports. Google processes the data for us as a data processor. See <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Privacy and Security in Firebase</a>.</p>
+
+        <h2>Your Choice About Statistics and Crash Reports</h2>
+        <p>One switch controls both: "Statistics and crash reports" in the settings of the Game ("Game statistics" in versions without crash reports). You can turn it on or off at any time. When you turn it off, the Game stops sending both, resets the identifier used for statistics and deletes the crash reports that were not sent yet. If you agreed to game statistics before crash reports were added, the Game asks you again and sends neither until you answer.</p>
 
         <h2>Purchases (Google Play and RevenueCat)</h2>
         <p>In-app purchases are made through Google Play Billing. Google processes your payment under its own privacy policy. We do not receive your payment card or bank details. We receive the information needed to deliver, restore and support a purchase, such as the product, the order number, the purchase token and the purchase status.</p>
@@ -114,7 +121,7 @@
 
         <h2>Device Permissions</h2>
         <ul>
-          <li><b>Internet</b> and <b>network state</b>: used to load ads, process purchases and send game statistics if you allow them.</li>
+          <li><b>Internet</b> and <b>network state</b>: used to load ads, process purchases and send game statistics and crash reports if you allow them.</li>
           <li><b>Vibration</b>: used for haptic feedback.</li>
           <li><b>Advertising ID</b>: used by the Google Mobile Ads SDK as described above.</li>
         </ul>
@@ -123,32 +130,42 @@
         <h2>Legal Bases</h2>
         <p>Where the GDPR or a similar law applies, we rely on:</p>
         <ul>
-          <li><b>your consent</b> for game statistics, for ads that store or read information on your device and for personalized ads;</li>
+          <li><b>your consent</b> for game statistics and crash reports, for ads that store or read information on your device and for personalized ads;</li>
           <li><b>performance of a contract</b> to deliver and restore your purchases;</li>
           <li><b>our legitimate interests</b> in answering support requests, preventing fraud and keeping the website secure;</li>
           <li><b>legal obligations</b>, such as tax and accounting rules for sales.</li>
         </ul>
 
         <h2>Sharing and International Transfers</h2>
-        <p>We do not sell your data for money. Data is shared with Google (ads, game statistics, payments, email), RevenueCat (purchases) and GitHub (website hosting) as described above, and with public authorities when the law requires it. Some privacy laws treat personalized advertising as "sharing" or "selling" personal information; you can limit it with the choices listed above.</p>
+        <p>We do not sell your data for money. Data is shared with Google (ads, game statistics, crash reports, payments, email), RevenueCat (purchases) and GitHub (website hosting) as described above, and with public authorities when the law requires it. Some privacy laws treat personalized advertising as "sharing" or "selling" personal information; you can limit it with the choices listed above.</p>
         <p>These companies may process data outside your country, including in the United States. They describe the safeguards they use, such as standard contractual clauses, in their privacy policies.</p>
 
         <h2>How Long Data Is Kept</h2>
         <ul>
           <li>Game progress: on your device, until you clear the data of the Game or uninstall it. A copy in the Android backup is kept by Google under its own rules, until you delete it.</li>
-          <li>Game statistics: <mark>TODO L12: the retention period set in Google Analytics (2 months by default)</mark>. Reports with totals are kept longer.</li>
+          <li>Game statistics: data linked to the random identifier of the installation is kept in Google Analytics for up to 14 months after you last used the Game. Reports with totals that do not identify you may be kept longer.</li>
+          <li>Crash reports: Firebase Crashlytics keeps them and the identifiers linked to them for 90 days, after which Google starts deleting them.</li>
           <li>Other data collected by Google: as described in the Google Privacy Policy.</li>
           <li>Purchases: Google Play and RevenueCat keep them so that you can restore what you bought. Records of sales are kept as long as tax and accounting law requires.</li>
-          <li>Support emails: <mark>TODO L7, proposal to confirm: up to 12 months after the last message, longer only when a claim or the law requires it.</mark></li>
+          <li>Support emails: for as long as needed to answer you and handle your request.</li>
+        </ul>
+
+        <h2 id="delete-data" class="scroll-mt-20">Deleting Your Data</h2>
+        <p>To ask us to delete data of Boomotive: Slide &amp; Defend, write to <a href="mailto:nvos.dev@gmail.com?subject=Boomotive%3A%20delete%20my%20data">nvos.dev@gmail.com</a> with the subject "Boomotive: delete my data". If you bought something, add the Google Play order number, so that we can find the purchase. We answer within 30 days.</p>
+        <ul>
+          <li><b>We delete:</b> your purchase history and identifier at RevenueCat, and your emails to us. Purchases that you still use, such as No-Ads Forever, may then stop working or come back when the Game checks them with Google Play again.</li>
+          <li><b>We keep:</b> records of sales that tax and accounting law requires, for as long as it requires them.</li>
+          <li><b>You can delete yourself:</b> the progress on the device, by clearing the data of the Game or uninstalling it; its copy in the Android backup, in your Google account; and the advertising ID, in the settings of your device.</li>
+          <li><b>Game statistics and crash reports:</b> turn the switch in the settings of the Game off. What was already sent is linked only to random identifiers, so we usually cannot find it; it is deleted after the periods above.</li>
         </ul>
 
         <h2>Your Rights</h2>
-        <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal data, to restrict or object to its processing, to withdraw consent, and to opt out of the sale or sharing of personal information. We will not treat you differently for using these rights.</p>
-        <p>To use them, write to <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>. Because the Game has no accounts and the save file is not sent to us, we usually hold data about you only if you made a purchase, wrote to us or allowed game statistics. The statistics are linked only to a random identifier, so we usually cannot find the records of a particular person. For data held by Google, use the tools in your Google account. You can also complain to the data protection authority of your country.</p>
+        <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal data, to restrict or object to its processing, to withdraw consent, and to opt out of the sale or sharing of personal information. Withdrawing consent does not affect earlier processing. We will not treat you differently for using these rights.</p>
+        <p>To use them, write to <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>. Because the Game has no accounts and the save file is not sent to us, we usually hold data about you only if you made a purchase, wrote to us or allowed game statistics and crash reports. These are linked only to a random identifier, so we usually cannot find the records of a particular person. For data held by Google, use the tools in your Google account. You can also complain to the data protection authority of your country.</p>
 
         <h2>Children</h2>
         <p>The Game is not directed to children under 16, or under another age that the law of your country sets for consent to the use of personal data. We do not knowingly collect personal data from them. The Game does not ask for your age.</p>
-        <p>If you are under that age, play only with the permission of a parent or guardian, and let them answer the questions about ads and game statistics for you. They can change the answers later in the settings of the Game.</p>
+        <p>If you are under that age, play only with the permission of a parent or guardian, and let them answer the questions about ads, game statistics and crash reports for you. They can change the answers later in the settings of the Game.</p>
         <p>If you believe that a child has sent us personal data, write to us and we will delete it.</p>
 
         <h2>Security</h2>
@@ -158,7 +175,7 @@
         <p>We will update this page when the Game or the law changes, and will change the effective date above. If a change is significant, we will also tell you in the Game. Previous versions are available on request.</p>
 
         <h2>Contact</h2>
-        <p>Questions about privacy: <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a>.</p>
+        <p>FOP Nikita Vostrykov (NVOS), Ukraine<br>Email: <a href="mailto:nvos.dev@gmail.com">nvos.dev@gmail.com</a></p>
       </div>
     </div>
   </main>

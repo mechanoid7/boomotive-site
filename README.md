@@ -2,14 +2,14 @@
 
 Landing page, Privacy Policy, Terms of Service and AdMob `app-ads.txt` for the Android game **Boomotive: Slide & Defend** (`com.nvos.boomotive`). Plain static HTML, no build step, English only.
 
-> **Status:** skeleton. The game is not released, and the legal texts are drafts that must be checked before release (see [Open TODOs](#open-todos)).
+> **Status:** published. The legal texts are in force since 2026-12-30; a check by a person with legal knowledge is still recommended. The game is not released yet (see [Open TODOs](#open-todos)).
 
 - **Website:** https://boomotive.nvos.com.ua/
 - **Privacy Policy:** https://boomotive.nvos.com.ua/privacy-policy.html
 - **Terms of Service:** https://boomotive.nvos.com.ua/terms.html
 - **Google Play:** not published yet
 
-The addresses work after the first deployment. The DNS record exists (`CNAME` `boomotive` ➔ `mechanoid7.github.io`), and the `CNAME` file in this repository gives GitHub Pages the domain.
+The DNS record is `CNAME` `boomotive` ➔ `mechanoid7.github.io`, and the `CNAME` file in this repository gives GitHub Pages the domain.
 
 ---
 
@@ -41,7 +41,7 @@ git push origin main
 
 When a page changes, update its `lastmod` in `sitemap.xml`.
 
-After the first deployment, enable **Enforce HTTPS** in Settings ➔ Pages.
+When a legal page changes, update its "Effective date and last update" too, and the copy in the game repository (`docs/LEGAL.md`).
 
 ---
 
@@ -54,22 +54,22 @@ After the first deployment, enable **Enforce HTTPS** in Settings ➔ Pages.
 | S1 | Replace "Coming soon on Google Play" with the store link | `index.html` |
 | S2 | Replace the four placeholders with real screenshots (portrait 9:16, `assets/screenshots/`) | `index.html` |
 
-### Legal (blocks release)
+### Legal
 
-Every item is highlighted on the page; L7, L9 and L10 have a proposed text there that the owner has to confirm. The whole text also needs a check by a person with legal knowledge. After that, remove the draft notice from both pages.
+No open items. Decided on 2026-12-30, the operator details by analogy with the Fuel Counter site:
 
-| ID | What | Where |
-|---|---|---|
-| L1 | Effective date | both pages |
-| L2 | Postal address and registration details of the operator | both pages |
-| L7 | Retention period of support emails | privacy |
-| L12 | Retention period of game statistics: the value set in Google Analytics (Admin ➔ Data retention) | privacy |
-| L9 | Countries that restrict paid random items | terms |
-| L10 | Governing law and competent courts | terms |
+| What | Text on the pages |
+|---|---|
+| Operator | FOP Nikita Vostrykov (NVOS), a sole proprietor registered in Ukraine, and the email |
+| Statistics retention | up to 14 months after the last use (Google Analytics: user data 14 months, events 2 months) |
+| Crash report retention | 90 days (fixed by Firebase Crashlytics) |
+| Support emails | as long as needed to handle the request |
+| Paid random items | not offered in countries that prohibit them, such as Belgium, or do not allow them for minors, such as Brazil: leave these out in Play Console |
+| Governing law | Ukraine; consumers keep the mandatory laws and courts of their country |
 
-The crate contents (L8) and the product list (L11) were checked against version 0.16.3 of the Game on 2026-12-27. Check them again when a product or a crate rule changes ([Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)).
+The crate contents and the product list were checked against version 0.16.3 of the Game on 2026-12-27. Check them again when a product or a crate rule changes ([Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738)).
 
-Update the legal pages when the game starts to collect, show or sell something new: other analytics events, crash reports, cloud save, accounts, other ad networks, new permissions, products or crate rules.
+Update the legal pages when the game starts to collect, show or sell something new: other analytics events, other data in the crash reports, cloud save, accounts, other ad networks, new permissions, products or crate rules.
 
 ---
 
